@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20" prefWidth="400" prefHeight="350"
+      style="-fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.LoginController">
+
+    <!-- Title -->
+    <Label text="🏠 Hostel_Management System"
+           style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;">
+    </Label>
+
+    <Label text="Admin Login"
+           style="-fx-font-size: 16; -fx-text-fill: #e0e0e0;">
+    </Label>
+
+    <!-- Login Form -->
+    <VBox spacing="10" alignment="CENTER" maxWidth="280">
+        <padding><Insets top="20" bottom="10" left="20" right="20"/></padding>
+
+        <TextField fx:id="txtUsername" promptText="Username" maxWidth="250"
+                   style="-fx-padding: 10; -fx-font-size: 14; -fx-background-radius: 5;"/>
+
+        <PasswordField fx:id="txtPassword" promptText="Password" maxWidth="250"
+                       style="-fx-padding: 10; -fx-font-size: 14; -fx-background-radius: 5;"/>
+
+        <Button text="Login" onAction="#handleLogin" maxWidth="250"
+                style="-fx-padding: 10; -fx-font-size: 14; -fx-font-weight: bold;
+                       -fx-background-color: #ff6b6b; -fx-text-fill: white;
+                       -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+        <Label fx:id="lblMessage" text=""
+               style="-fx-text-fill: #ffcccc; -fx-font-size: 12;"/>
+    </VBox>
+
+    <!-- Footer -->
+    <Label text="Default: admin / admin123"
+           style="-fx-font-size: 11; -fx-text-fill: #cccccc;">
+    </Label>
+</VBox>

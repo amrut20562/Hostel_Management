@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" prefWidth="700" prefHeight="550"
+      style="-fx-background-color: #f0f2f5;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.FeeController">
+
+    <!-- Header -->
+    <HBox alignment="CENTER" style="-fx-background-color: linear-gradient(to right, #e53e3e, #c53030);
+                                     -fx-padding: 15;">
+        <Label text="💰 Fee Management"
+               style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Form Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;
+                -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding><Insets left="15" right="15"/></padding>
+
+        <Label text="Add Fee Record" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <ComboBox fx:id="cmbStudent" promptText="Select Student" prefWidth="200"/>
+            <TextField fx:id="txtAmount" promptText="Amount (₹)" prefWidth="120"/>
+            <ComboBox fx:id="cmbStatus" promptText="Status" prefWidth="120"/>
+            <DatePicker fx:id="datePicker" promptText="Payment Date" prefWidth="150"/>
+            <Button text="Add Fee" onAction="#addFee"
+                    style="-fx-background-color: #e53e3e; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Table Section -->
+    <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 10;
+                -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding><Insets left="15" right="15"/></padding>
+
+        <TableView fx:id="tableFees" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="Fee ID" prefWidth="60">
+                    <cellValueFactory><PropertyValueFactory property="feeId"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Student" prefWidth="160">
+                    <cellValueFactory><PropertyValueFactory property="studentName"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Amount (₹)" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="amount"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Status" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Payment Date" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="paymentDate"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Bottom Buttons -->
+    <HBox spacing="10" alignment="CENTER">
+        <padding><Insets bottom="10" left="15" right="15"/></padding>
+        <Button text="Mark as Paid" onAction="#markAsPaid"
+                style="-fx-background-color: #48bb78; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="Delete Selected" onAction="#deleteFee"
+                style="-fx-background-color: #e53e3e; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="Refresh" onAction="#refreshTable"
+                style="-fx-background-color: #667eea; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="← Back to Dashboard" onAction="#goBack"
+                style="-fx-background-color: #888; -fx-text-fill: white;
+                       -fx-cursor: hand;"/>
+    </HBox>
+</VBox>

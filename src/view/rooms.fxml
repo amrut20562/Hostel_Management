@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" prefWidth="650" prefHeight="550"
+      style="-fx-background-color: #f0f2f5;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.RoomController">
+
+    <!-- Header -->
+    <HBox alignment="CENTER" style="-fx-background-color: linear-gradient(to right, #48bb78, #38a169);
+                                     -fx-padding: 15;">
+        <Label text="🏨 Room Management"
+               style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Form Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15;
+                -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding><Insets left="15" right="15"/></padding>
+
+        <Label text="Add New Room" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="txtRoomId" promptText="Room Number" prefWidth="120"/>
+            <ComboBox fx:id="cmbRoomType" promptText="Room Type" prefWidth="130"/>
+            <TextField fx:id="txtCapacity" promptText="Capacity" prefWidth="100"/>
+            <Button text="Add Room" onAction="#addRoom"
+                    style="-fx-background-color: #48bb78; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Filter -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <padding><Insets left="15" right="15"/></padding>
+        <CheckBox fx:id="chkAvailableOnly" text="Show Available Rooms Only" onAction="#refreshTable"/>
+    </HBox>
+
+    <!-- Table Section -->
+    <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 10;
+                -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding><Insets left="15" right="15"/></padding>
+
+        <TableView fx:id="tableRooms" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="Room ID" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="roomId"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Type" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="roomType"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Capacity" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="capacity"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Occupied" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="occupied"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Bottom Buttons -->
+    <HBox spacing="10" alignment="CENTER">
+        <padding><Insets bottom="10" left="15" right="15"/></padding>
+        <Button text="Delete Selected" onAction="#deleteRoom"
+                style="-fx-background-color: #e53e3e; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="Refresh" onAction="#refreshTable"
+                style="-fx-background-color: #48bb78; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="← Back to Dashboard" onAction="#goBack"
+                style="-fx-background-color: #888; -fx-text-fill: white;
+                       -fx-cursor: hand;"/>
+    </HBox>
+</VBox>

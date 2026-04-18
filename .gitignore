@@ -1,0 +1,9 @@
+out/
+.idea/
+*.class
+.project
+.classpath
+.settings/
+bin/
+.gemini/
+.antigravity/
